@@ -1,12 +1,14 @@
 import { addCell, directions, sameCell, type Cell, type Direction } from "@/shared/grid";
 import type { Command, Footstep, Level, Stance } from "@/shared/world";
 import { isWalkable, terrainAt, terrainRules } from "@/features/map";
+import type { LayerId } from "@/features/phase/model/types";
 import { stances } from "./stances";
 
 export interface Actor {
   readonly cell: Cell;
   readonly facing: Direction;
   readonly stance: Stance;
+  readonly layer: LayerId;
 }
 
 export interface Movement {
@@ -16,11 +18,12 @@ export interface Movement {
 }
 
 export function createActor(start: Cell): Actor {
-  return { cell: start, facing: "east", stance: "crouch" };
+  return { cell: start, facing: "east", stance: "crouch", layer: "prime" };
 }
 
 export function resolveCommand(level: Level, actor: Actor, command: Command, occupied: readonly Cell[]): Movement | null {
   if (command.type === "wait") return { actor, crossed: [], footsteps: [] };
+  if (command.type !== "move") return null;
   const stance = stances[actor.stance];
   const crossed: Cell[] = [];
   const footsteps: Footstep[] = [];

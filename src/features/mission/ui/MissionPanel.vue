@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Check, Cpu, Flag } from "lucide-vue-next";
+import { Check, Cpu, Flag, Shuffle } from "lucide-vue-next";
 import { phaseLabels, type Objective } from "../model/objective";
 
 defineProps<{ objective: Objective }>();
@@ -19,5 +19,8 @@ defineProps<{ objective: Objective }>();
         <Check v-if="objective.phase === 'escaped'" :size="17" /><Flag v-else :size="17" />抵达撤离点
       </li>
     </ol>
+    <p class="core-law" data-core-law>
+      <Shuffle :size="13" />核心只随实体携行；剪影无论如何拼合都不携芯。实体携核心换层后，撤离只认可真实落地的出口。
+    </p>
   </section>
 </template>

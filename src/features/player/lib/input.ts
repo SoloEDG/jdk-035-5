@@ -9,6 +9,8 @@ const commands: Record<string, Command> = {
   s: { type: "move", direction: "south" },
   arrowleft: { type: "move", direction: "west" },
   a: { type: "move", direction: "west" },
+  q: { type: "shift" },
+  f: { type: "cast" },
   " ": { type: "wait" },
   ".": { type: "wait" }
 };

@@ -21,7 +21,11 @@ export interface Level {
 }
 
 export type Stance = "crouch" | "walk" | "dash";
-export type Command = { type: "move"; direction: Direction } | { type: "wait" };
+export type Command =
+  | { type: "move"; direction: Direction }
+  | { type: "wait" }
+  | { type: "shift" }
+  | { type: "cast"; direction?: Direction };
 export type GuardMode = "patrol" | "investigate" | "search" | "return";
 
 export interface Clue {
